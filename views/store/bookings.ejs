@@ -1,0 +1,69 @@
+<%- include('../partials/head') %>
+  </head>
+  <body>
+    <%- include('../partials/nav') %>
+    <main class="container mx-auto bg-white shadow-lg rounded-lg p-8 mt-10 max-w-6xl">
+      <h2 class="text-3xl text-red-500 font-bold text-center mb-8">
+        Your Bookings
+      </h2>
+      
+      <% if (bookings && bookings.length > 0) { %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <% bookings.forEach(booking => { %>
+            <div class="border rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div style="display: flex; flex-wrap: wrap; height: 100%;">
+                <div style="flex: 0 0 40%; max-width: 40%; min-width: 220px; height: 100%; background: #f9fafb; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 1rem;">
+                  <img src="<%= booking.homeId ? booking.homeId.photo : '/images/fallback.jpg' %>" alt="Booked home" class="w-full h-full object-cover" style="border-radius: 0.75rem;">
+                </div>
+                <div style="flex: 1 1 60%; min-width: 260px;" class="p-6 space-y-4 bg-white">
+                  <h3 class="text-2xl font-semibold text-gray-900"><%= booking.homeId ? booking.homeId.houseName : 'Unknown home' %></h3>
+                  <p class="text-gray-600 flex items-center gap-2">
+                    📍 <%= booking.homeId ? booking.homeId.location : 'Location not available' %>
+                  </p>
+                  <div class="bg-gray-50 p-4 rounded-lg space-y-3">
+                    <div class="flex justify-between items-center">
+                      <span class="text-gray-600">Check-in Date</span>
+                      <span class="font-semibold text-gray-900"><%= booking.checkin ? booking.checkin.toDateString() : 'N/A' %></span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                      <span class="text-gray-600">Guests</span>
+                      <span class="font-semibold text-gray-900"><%= booking.guests %></span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                      <span class="text-gray-600">Nights</span>
+                      <span class="font-semibold text-gray-900"><%= booking.nights %></span>
+                    </div>
+                    <div class="border-t pt-3 flex justify-between items-center">
+                      <span class="text-gray-600">Total Amount</span>
+                      <span class="text-lg font-bold text-red-500">$<%= booking.homeId ? (booking.homeId.price * booking.nights).toFixed(0) : '0' %></span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 pt-2">
+                    <span class="text-yellow-400 text-lg">★</span>
+                    <span class="text-gray-700"><%= booking.homeId ? booking.homeId.rating : '0' %>/5 rating</span>
+                  </div>
+                  <div class="flex gap-3 pt-4 border-t" m-2>
+                    <button class="p-2 flex-1 rounded-lg bg-red-500 text-white py-2 font-semibold hover:bg-red-600 mr-2 transition-colors
+                   ">
+                      View Details
+                    </button>
+                    <button class="p-2 flex-1 rounded-lg border border-red-500 text-red-500 py-2 font-semibold hover:bg-red-50 transition-colors">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="text-center py-12">
+          <p class="text-gray-500 text-lg">No bookings yet. Start exploring and book your next stay!</p>
+          <a href="/" class="inline-block mt-4 rounded-lg bg-red-500 text-white px-6 py-3 font-semibold hover:bg-red-600">
+            Browse Homes
+          </a>
+        </div>
+      <% } %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<%- include('../partials/head') %>
+  </head>
+  <body>
+    <%- include('../partials/nav') %>
+    <main class="container mx-auto mt-8 p-8 bg-white rounded-lg shadow-md">
+      <h1 class="text-3xl font-bold mb-6 text-center text-gray-800"> Sign Up for Account</h1>
+        <form action="/auth/signup" method="post" class="max-w-md mx-auto">
+
+          <% if (typeof errorMessage !== 'undefined' && errorMessage.length > 0) { %>
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+              <ul>
+                <% errorMessage.forEach(error => { %>
+                  <li><%= error %></li>
+                <% }) %>
+              </ul>
+            </div>
+          <% } %>
+
+            <div class="mb-4">
+            <input
+             type="text"  
+             name="firstName" 
+             placeholder="Enter First Name"
+             value ="<%= typeof oldInput !== 'undefined'? oldInput.firstName : '' %>"
+             class="w-full px-4 py-2 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
+             required/>
+            </div>
+
+            <div class="mb-4">
+            <input
+             type="text" 
+             name="lastName"
+             placeholder="Enter Last Name" 
+             value ="<%= typeof oldInput !== 'undefined'? oldInput.lastName : '' %>"
+             class="w-full px-4 py-2 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"/>
+            </div>
+
+            <div class="mb-4">
+            <input
+             type="email" 
+             name="email" 
+             placeholder="Enter Username/Email"
+             value ="<%= typeof oldInput !== 'undefined'? oldInput.email : '' %>"
+             class="w-full px-4 py-2 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
+             required/>
+            </div>
+
+            <div class="mb-6">
+            <input
+             type="password" 
+             id="password" 
+             name="password"
+             placeholder="Enter Password" 
+             class="w-full px-4 py-2 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
+             required/>
+            </div>
+
+            <div class="mb-6">
+            <input
+             type="password"
+             name="confirmPassword"
+             placeholder="Confirm Password" 
+             class="w-full px-4 py-2 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
+             required/>
+            
+
+            User Type:
+            <div class="mb-6">
+            <label><input
+             type="radio"
+             name="userType"
+             value="guest"
+             id="guest"
+             checked/><span class="ml-2">Guest</span></label>
+
+            <label><input
+             type="radio"
+             name="userType"
+             value="host"
+             id="host"
+             checked/><span class="ml-2">Host</span></label>
+
+            </div>
+            </div>
+
+            <div class="mb-6">
+            <input
+             type="checkbox" 
+             name="terms" 
+             required/>
+             <label class="ml-2 text-gray-600">I agree to the Terms and Conditions</label>
+            </div>
+
+
+
+
+        <button type="submit" class="w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition duration-300">Sign Up</button>
+        </form>
+    </main>
+  </body>
+</html>
+
